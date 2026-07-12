@@ -28,10 +28,10 @@ const WaitlistForm = ({ source }: WaitlistFormProps) => {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.8 }}
-        className="font-serif-jp text-lg py-4"
+        className="font-serif italic text-lg py-4"
         style={{ color: "hsl(var(--hero-subtitle))" }}
       >
-        受け取った。開く時に、知らせる。
+        Received. You'll know when it opens.
       </motion.p>
     );
   }
@@ -56,7 +56,7 @@ const WaitlistForm = ({ source }: WaitlistFormProps) => {
         whileTap={{ scale: 0.98 }}
         className="bg-foreground text-background rounded-full px-8 py-3 text-sm font-semibold tracking-[2px] shrink-0 disabled:opacity-60"
       >
-        {state === "sending" ? "…" : "登録"}
+        {state === "sending" ? "…" : "NOTIFY ME"}
       </motion.button>
     </form>
   );

@@ -1,20 +1,20 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 
-// 語らない。二行だけ。
-const LINE_1 = ["貝は、", "傷から", "真珠を", "つくる。"];
-const LINE_1_HIGHLIGHT = new Set([2]); // 真珠を
-const LINE_2 = ["最適化された世界で、", "もう一度、", "人間になる。"];
-const LINE_2_HIGHLIGHT = new Set([2]); // 人間になる。
+// Say little. Two lines.
+const LINE_1 = "A pearl begins as a wound.";
+const LINE_1_HIGHLIGHT = new Set(["pearl"]);
+const LINE_2 = "In an optimized world, become human again.";
+const LINE_2_HIGHLIGHT = new Set(["human"]);
 
-type SegmentProps = {
-  text: string;
+type WordProps = {
+  word: string;
   progress: MotionValue<number>;
   range: [number, number];
   highlighted: boolean;
 };
 
-const Segment = ({ text, progress, range, highlighted }: SegmentProps) => {
+const Word = ({ word, progress, range, highlighted }: WordProps) => {
   const opacity = useTransform(progress, range, [0.15, 1]);
   return (
     <motion.span
@@ -24,39 +24,44 @@ const Segment = ({ text, progress, range, highlighted }: SegmentProps) => {
           ? "hsl(var(--foreground))"
           : "hsl(var(--hero-subtitle))",
       }}
-      className="inline-block"
+      className={
+        highlighted
+          ? "inline-block mr-[0.28em] font-serif italic font-normal"
+          : "inline-block mr-[0.28em]"
+      }
     >
-      {text}
+      {word}
     </motion.span>
   );
 };
 
 type RevealLineProps = {
-  segments: string[];
-  highlightSet: Set<number>;
+  text: string;
+  highlightSet: Set<string>;
   progress: MotionValue<number>;
   range: [number, number];
   className: string;
 };
 
 const RevealLine = ({
-  segments,
+  text,
   highlightSet,
   progress,
   range,
   className,
 }: RevealLineProps) => {
+  const words = text.split(" ");
   const [start, end] = range;
-  const step = (end - start) / segments.length;
+  const step = (end - start) / words.length;
   return (
     <p className={className}>
-      {segments.map((seg, i) => (
-        <Segment
-          key={i}
-          text={seg}
+      {words.map((word, i) => (
+        <Word
+          key={`${word}-${i}`}
+          word={word}
           progress={progress}
           range={[start + i * step, start + (i + 1) * step]}
-          highlighted={highlightSet.has(i)}
+          highlighted={highlightSet.has(word.replace(/[^a-zA-Z]/g, "").toLowerCase())}
         />
       ))}
     </p>
@@ -74,21 +79,21 @@ const Manifesto = () => {
     <section className="py-40 md:py-60 px-6">
       <div ref={ref} className="max-w-4xl mx-auto text-center">
         <RevealLine
-          segments={LINE_1}
+          text={LINE_1}
           highlightSet={LINE_1_HIGHLIGHT}
           progress={scrollYProgress}
           range={[0, 0.5]}
-          className="font-serif-jp text-3xl md:text-5xl lg:text-6xl font-medium tracking-[2px] leading-relaxed"
+          className="text-4xl md:text-6xl lg:text-7xl font-medium tracking-[-1px] leading-snug"
         />
         <div className="flex justify-center my-20 md:my-28">
-          <span className="block w-2 h-2 rounded-full bg-foreground/70" />
+          <span className="block w-2 h-2 rounded-full bg-foreground/70 shadow-[0_0_10px_rgba(255,255,255,0.4)]" />
         </div>
         <RevealLine
-          segments={LINE_2}
+          text={LINE_2}
           highlightSet={LINE_2_HIGHLIGHT}
           progress={scrollYProgress}
           range={[0.5, 1]}
-          className="font-serif-jp text-2xl md:text-4xl lg:text-5xl font-medium tracking-[2px] leading-relaxed"
+          className="text-3xl md:text-5xl lg:text-6xl font-medium tracking-[-1px] leading-snug"
         />
       </div>
     </section>

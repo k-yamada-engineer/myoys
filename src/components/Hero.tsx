@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { fadeUp } from "@/lib/motion";
 import WaitlistForm from "@/components/WaitlistForm";
+import Wordmark from "@/components/Wordmark";
 
 const HERO_VIDEO =
   "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260325_120549_0cd82c36-56b3-4dd9-b190-069cfc3a623f.mp4";
@@ -19,18 +20,15 @@ const Hero = () => {
       <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-background to-transparent" />
 
       <div className="relative z-10 flex flex-col items-center text-center px-6 pt-28 md:pt-32">
-        <motion.p
-          {...fadeUp(0)}
-          className="text-muted-foreground text-xs tracking-[6px] mb-10"
-        >
-          MYOYSTER
-        </motion.p>
+        <motion.div {...fadeUp(0)} className="mb-10 text-muted-foreground">
+          <Wordmark className="text-sm md:text-base" />
+        </motion.div>
 
         <motion.h1
           {...fadeUp(0.1)}
-          className="font-serif-jp text-4xl md:text-6xl lg:text-7xl font-medium tracking-[2px] leading-tight"
+          className="text-5xl md:text-7xl lg:text-8xl font-medium tracking-[-2px]"
         >
-          まだ、開いていない。
+          Not <span className="font-serif italic font-normal">open,</span> yet.
         </motion.h1>
 
         <motion.p
@@ -46,9 +44,9 @@ const Hero = () => {
 
         <motion.p
           {...fadeUp(0.4)}
-          className="text-muted-foreground/70 text-xs tracking-wider mt-6"
+          className="text-muted-foreground/70 text-xs tracking-[2px] mt-6"
         >
-          通知は一度だけ。ほかには何も送らない。
+          One notice. Nothing else.
         </motion.p>
       </div>
     </section>

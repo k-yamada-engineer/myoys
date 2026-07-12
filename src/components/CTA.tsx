@@ -44,15 +44,16 @@ const CTA = () => {
         <motion.div {...fadeUp(0)} className="mb-10">
           <Logo
             outerClassName="w-10 h-10 border-foreground/70"
-            innerClassName="w-3 h-3"
+            innerClassName="w-3 h-3 shadow-[0_0_10px_rgba(255,255,255,0.45)]"
           />
         </motion.div>
 
         <motion.h2
           {...fadeUp(0.1)}
-          className="font-serif-jp text-3xl md:text-5xl font-medium tracking-[2px]"
+          className="text-4xl md:text-6xl font-medium tracking-[-1px]"
         >
-          開く時に、そこにいるか。
+          Be there when it{" "}
+          <span className="font-serif italic font-normal">opens.</span>
         </motion.h2>
 
         <motion.div
