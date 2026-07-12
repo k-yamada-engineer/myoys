@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Hls from "hls.js";
 import { fadeUp } from "@/lib/motion";
 import Logo from "@/components/Logo";
+import WaitlistForm from "@/components/WaitlistForm";
 
 const HLS_URL =
   "https://stream.mux.com/8wrHPCX2dC3msyYU9ObwqNdm00u3ViXvOSHUMRYSEe5Q.m3u8";
@@ -37,51 +38,36 @@ const CTA = () => {
         muted
         playsInline
       />
-      <div className="absolute inset-0 bg-background/45 z-[1]" />
+      <div className="absolute inset-0 bg-background/60 z-[1]" />
 
       <div className="relative z-10 flex flex-col items-center text-center">
-        <motion.div {...fadeUp(0)} className="mb-8">
+        <motion.div {...fadeUp(0)} className="mb-10">
           <Logo
-            outerClassName="w-10 h-10 border-foreground/80"
-            innerClassName="w-5 h-5 border-foreground/80"
+            outerClassName="w-10 h-10 border-foreground/70"
+            innerClassName="w-3 h-3"
           />
         </motion.div>
 
         <motion.h2
           {...fadeUp(0.1)}
-          className="text-5xl md:text-7xl font-medium tracking-[-2px]"
+          className="font-serif-jp text-3xl md:text-5xl font-medium tracking-[2px]"
         >
-          Start Your{" "}
-          <span className="font-serif italic font-normal">Journey</span>
+          開く時に、そこにいるか。
         </motion.h2>
 
-        <motion.p
-          {...fadeUp(0.2)}
-          className="text-muted-foreground text-lg mt-6 max-w-md"
-        >
-          Whether you're here to read deeply or write boldly, Mindloop is where
-          your journey begins.
-        </motion.p>
-
         <motion.div
-          {...fadeUp(0.3)}
-          className="flex flex-col sm:flex-row items-center gap-4 mt-10"
+          {...fadeUp(0.2)}
+          className="mt-12 w-full max-w-lg flex justify-center"
         >
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="bg-foreground text-background rounded-lg px-8 py-3.5 text-sm font-semibold"
-          >
-            Subscribe Now
-          </motion.button>
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.98 }}
-            className="liquid-glass rounded-lg px-8 py-3.5 text-sm font-semibold text-foreground"
-          >
-            Start Writing
-          </motion.button>
+          <WaitlistForm source="cta" />
         </motion.div>
+
+        <motion.p
+          {...fadeUp(0.3)}
+          className="text-muted-foreground text-xs tracking-[4px] mt-12"
+        >
+          DROP 001 — MMXXVI
+        </motion.p>
       </div>
     </section>
   );

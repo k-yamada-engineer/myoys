@@ -16,6 +16,7 @@ export default {
       fontFamily: {
         sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"],
         serif: ["'Instrument Serif'", "ui-serif", "Georgia", "serif"],
+        "serif-jp": ["'Shippori Mincho'", "'Hiragino Mincho ProN'", "serif"],
       },
       colors: {
         border: "hsl(var(--border))",
