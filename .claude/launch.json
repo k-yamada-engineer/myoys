@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mindloop",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "/Users/kanta/Projects/mindloop", "run", "dev"],
+      "port": 5173
+    }
+  ]
+}
