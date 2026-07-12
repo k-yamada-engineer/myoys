@@ -4,23 +4,29 @@ type WordmarkProps = {
   className?: string;
 };
 
-// MY ● YS — 中央のOが真珠。
+// MY ● YS — 中央のOが真珠。文字は等間隔、真珠は球体。
 const Wordmark = ({ className }: WordmarkProps) => (
   <span
+    role="img"
+    aria-label="MYOYS"
     className={cn(
-      "inline-flex items-baseline font-semibold tracking-[0.42em]",
+      "inline-flex items-center gap-[0.34em] font-semibold leading-none",
       className,
     )}
   >
-    <span>MY</span>
+    <span>M</span>
+    <span>Y</span>
     <span
       aria-hidden
-      className="relative self-center mx-[0.1em] block w-[0.58em] h-[0.58em] rounded-full bg-foreground shadow-[0_0_10px_rgba(255,255,255,0.45)]"
-    >
-      <span className="absolute -inset-[0.18em] rounded-full border border-foreground/30" />
-    </span>
-    <span className="sr-only">O</span>
-    <span>YS</span>
+      className="block w-[0.6em] h-[0.6em] rounded-full"
+      style={{
+        background:
+          "radial-gradient(circle at 35% 30%, #ffffff 0%, #e6e6e6 45%, #8f8f8f 100%)",
+        boxShadow: "0 0 8px rgba(255,255,255,0.35)",
+      }}
+    />
+    <span>Y</span>
+    <span>S</span>
   </span>
 );
 
